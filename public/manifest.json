@@ -1,0 +1,16 @@
+{
+  "name": "Evaluación en el aula (offline)",
+  "short_name": "Evaluación",
+  "description": "Responde evaluaciones en la red Wi-Fi local del aula, sin internet.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fa",
+  "theme_color": "#1f4e79",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

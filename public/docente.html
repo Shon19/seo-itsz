@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Panel docente · Evaluación offline</title>
+  <link rel="icon" href="/icono-192.png">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <span class="logo">Panel docente</span>
+    <nav class="tabs oculto" id="tabs">
+      <button data-tab="evaluaciones" class="activo">Actividades</button>
+      <button data-tab="sesiones">Sesiones</button>
+    </nav>
+    <span class="espacio"></span>
+    <small id="dNombre"></small>
+    <button class="btn chico fantasma oculto" id="btnPass">Contraseña</button>
+    <button class="btn chico fantasma oculto" id="btnSalir">Salir</button>
+  </header>
+
+  <main class="contenedor ancho" id="app">
+    <!-- Login -->
+    <section id="vLogin" class="tarjeta" style="max-width:420px;margin:40px auto">
+      <h1>Iniciar sesión</h1>
+      <p class="tenue">Sistema de Evaluación con retroalimentación inmediata en el aula.</p>
+      <form id="fLogin">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" type="text" value="docente" autocomplete="username">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password">
+        <div id="errLogin" class="aviso error oculto"></div>
+        <button class="btn bloque" style="margin-top:14px">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Lista de evaluaciones -->
+    <section id="vEvaluaciones" class="oculto">
+      <div class="fila" style="margin-bottom:14px">
+        <h2 class="crece" style="margin:0">Evaluaciones y encuestas</h2>
+        <button class="btn sec" id="btnAsignaturas">Asignaturas</button>
+        <button class="btn" id="btnNuevaEval">+ Nueva</button>
+      </div>
+      <div class="chips-filtro" id="fAsignaturas"></div>
+      <div class="fila" style="margin:10px 0 14px">
+        <input id="fBuscar" class="crece" type="search" placeholder="🔍 Buscar por nombre…" style="min-width:200px">
+        <select id="fTipo" style="width:auto">
+          <option value="">Todos los tipos</option>
+          <option value="examen">Exámenes</option>
+          <option value="practica">Prácticas</option>
+          <option value="encuesta">Encuestas</option>
+        </select>
+      </div>
+      <div id="ruta" class="ruta oculto"></div>
+      <div id="carpetas" class="carpetas oculto"></div>
+      <h3 id="tituloLista" class="oculto" style="margin:4px 0 10px"></h3>
+      <div class="tarjeta"><div class="tabla-scroll"><table>
+        <thead><tr><th>Título</th><th>Tipo</th><th>Preguntas</th><th>Calificación</th><th>Creada</th><th></th></tr></thead>
+        <tbody id="tEvaluaciones"></tbody>
+      </table></div></div>
+    </section>
+
+    <!-- Editor de evaluación -->
+    <section id="vEditor" class="oculto">
+      <div class="fila" style="margin-bottom:14px">
+        <button class="btn sec chico" id="btnVolverEval">← Actividades</button>
+        <h2 class="crece" style="margin:0" id="edTitulo"></h2>
+        <button class="btn sec" id="btnEditarEval">Editar datos</button>
+        <button class="btn verde" id="btnSesionDesdeEval">Crear sesión</button>
+      </div>
+      <div class="tarjeta">
+        <div class="fila"><h3 class="crece" style="margin:0">Preguntas</h3>
+          <button class="btn sec" id="btnImportar">Importar texto (AIKEN)</button>
+          <button class="btn" id="btnNuevaPreg">+ Agregar pregunta</button></div>
+        <p class="tenue" id="edSub" style="margin:6px 0 0;font-size:.9rem"></p>
+        <div id="edResumen"></div>
+        <ul class="lista-preg" id="edPreguntas"></ul>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin:0 0 8px">Sesiones de esta actividad</h3>
+        <div class="tabla-scroll"><table>
+          <thead><tr><th>Sesión</th><th>PIN</th><th>Estado</th><th>Alumnos</th><th>Fecha</th><th></th></tr></thead>
+          <tbody id="edSesiones"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- Lista de sesiones -->
+    <section id="vSesiones" class="oculto">
+      <div class="fila" style="margin-bottom:14px">
+        <h2 class="crece" style="margin:0">Sesiones</h2>
+        <button class="btn" id="btnNuevaSesion">+ Nueva sesión</button>
+      </div>
+      <div class="chips-filtro" id="fAsigSes" style="margin-bottom:14px"></div>
+      <div class="tarjeta"><div class="tabla-scroll"><table>
+        <thead><tr><th>Sesión</th><th>Actividad</th><th>PIN</th><th>Estado</th><th>Alumnos</th><th>Fecha</th><th></th></tr></thead>
+        <tbody id="tSesiones"></tbody>
+      </table></div></div>
+    </section>
+
+    <!-- Monitor de sesión en tiempo real -->
+    <section id="vMonitor" class="oculto">
+      <div class="fila" style="margin-bottom:14px">
+        <button class="btn sec chico" id="btnVolverSes">← Sesiones</button>
+        <h2 class="crece" style="margin:0" id="mTitulo"></h2>
+        <span class="chip" id="mEstado"></span>
+      </div>
+      <div class="grid-sesion">
+        <div>
+          <!-- Lo que puede verse en el proyector: QR en espera, luego solo el tiempo -->
+          <div class="tarjeta centro" id="mPantalla">
+            <div id="mEsperaQr">
+              <p class="tenue" style="margin:0">PIN de acceso</p>
+              <div class="pin-grande" id="mPin"></div>
+              <div class="qr" id="mQr"></div>
+              <p class="tenue" style="word-break:break-all;font-size:.9rem" id="mUrl"></p>
+            </div>
+            <div id="mEnCurso" class="oculto">
+              <p class="tenue" style="margin:0" id="mRelojEtq"></p>
+              <div class="reloj-grande" id="mReloj"></div>
+              <p class="tenue" style="margin:6px 0 0;font-size:.9rem" id="mRelojSub"></p>
+              <button class="btn sec chico" id="btnVerQr" style="margin-top:12px">Mostrar QR para quien llegue tarde</button>
+            </div>
+            <button class="btn sec bloque" id="btnProyectar" style="margin-top:12px">Proyectar en pantalla completa</button>
+          </div>
+          <div class="tarjeta">
+            <button class="btn verde bloque" id="btnIniciar">▶ Iniciar</button>
+            <button class="btn rojo bloque oculto" id="btnFinalizar">■ Finalizar</button>
+            <p class="tenue" id="mAyuda" style="font-size:.9rem;margin-bottom:0"></p>
+            <hr style="border:0;border-top:1px solid var(--borde);margin:16px 0">
+            <p style="margin:0 0 8px;font-weight:600">Exportar resultados</p>
+            <div class="fila">
+              <a class="btn sec chico crece" id="btnCsv">CSV</a>
+              <a class="btn sec chico crece" id="btnXlsx">Excel (XLSX)</a>
+            </div>
+          </div>
+          <div class="tarjeta">
+            <h3 style="margin-bottom:4px">Qué ven los alumnos</h3>
+            <p class="tenue" style="font-size:.85rem;margin:0 0 8px">Puedes cambiarlo en cualquier momento, incluso al terminar.</p>
+            <div id="mOpciones"></div>
+          </div>
+        </div>
+        <div>
+          <div class="tarjeta panel-privado-aviso" id="mPanelCerrado">
+            <div class="fila">
+              <div class="crece">
+                <b>Panel del docente oculto</b>
+                <div class="tenue" style="font-size:.9rem">Aquí están los alumnos, sus calificaciones y las estadísticas por pregunta. Está oculto para que no se vea si proyectas tu pantalla.</div>
+              </div>
+              <button class="btn" id="btnVerPanel">👁 Mostrar panel</button>
+            </div>
+            <div class="metricas" style="margin:14px 0 0">
+              <div class="metrica"><b id="mConectados">0</b><span>Conectados</span></div>
+              <div class="metrica"><b id="mRegistrados">0</b><span>Registrados</span></div>
+              <div class="metrica"><b id="mTerminados">0</b><span>Terminaron</span></div>
+              <div class="metrica"><b id="mPromedio">—</b><span id="mPromedioEtq">Promedio (0-10)</span></div>
+            </div>
+          </div>
+          <div id="mPanel" class="oculto">
+            <div class="fila" style="justify-content:flex-end;margin-bottom:10px">
+              <button class="btn sec chico" id="btnOcultarPanel">Ocultar panel</button>
+            </div>
+            <div class="tarjeta">
+              <h3>Alumnos (orden alfabético)</h3>
+              <div class="tabla-scroll"><table>
+                <thead id="mAlumnosCab"></thead>
+                <tbody id="mAlumnos"></tbody>
+              </table></div>
+            </div>
+            <div class="tarjeta" id="mPorPregunta">
+              <h3>Desempeño por pregunta</h3>
+              <div class="tabla-scroll"><table>
+                <thead><tr><th>#</th><th>Pregunta</th><th>Respuestas</th><th>% acierto</th><th>Tiempo prom.</th></tr></thead>
+                <tbody id="mPreguntas"></tbody>
+              </table></div>
+            </div>
+            <div class="tarjeta oculto" id="mEncuesta">
+              <h3>Resultados de la encuesta</h3>
+              <div id="mEncuestaCuerpo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal-fondo oculto"><div class="modal" id="modalCuerpo"></div></div>
+  <div id="proyeccion" class="proyeccion oculto">
+    <h1 id="pyTitulo" style="font-size:2.2rem;text-align:center"></h1>
+    <div id="pyEspera" class="centro" style="display:flex;flex-direction:column;align-items:center;gap:18px">
+      <p style="font-size:1.4rem;margin:0">Conéctate al Wi-Fi del aula y escanea el código</p>
+      <div class="qr" id="pyQr"></div>
+      <div class="pin-grande" id="pyPin"></div>
+      <p class="tenue" id="pyUrl" style="font-size:1.2rem;margin:0"></p>
+    </div>
+    <div id="pyCurso" class="centro oculto">
+      <p style="font-size:1.6rem;margin:0" id="pyRelojEtq"></p>
+      <div class="reloj-grande enorme" id="pyReloj"></div>
+    </div>
+    <button class="btn sec" id="btnCerrarPy">Cerrar</button>
+  </div>
+
+  <script src="/socket.io.min.js"></script>
+  <script src="/docente.js"></script>
+</body>
+</html>

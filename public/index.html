@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Evaluación en el aula</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icono-192.png">
+  <link rel="apple-touch-icon" href="/icono-192.png">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <span class="logo">Evaluación en el aula</span>
+    <span class="espacio"></span>
+    <small id="nombreAlumno"></small>
+  </header>
+
+  <main class="contenedor">
+    <!-- 1. Ingreso con PIN -->
+    <section id="vPin" class="tarjeta">
+      <h1>Ingresa a la evaluación</h1>
+      <p class="tenue">Escribe el PIN que muestra tu docente o escanea el código QR.</p>
+      <form id="fPin">
+        <label for="pin">PIN de la sesión</label>
+        <input id="pin" class="pin-input" type="text" inputmode="numeric" maxlength="6" autocomplete="off" required>
+        <div id="errPin" class="aviso error oculto"></div>
+        <button class="btn bloque" style="margin-top:14px">Continuar</button>
+      </form>
+    </section>
+
+    <!-- 2. Registro -->
+    <section id="vRegistro" class="tarjeta oculto">
+      <h1 id="regTitulo"></h1>
+      <p class="tenue" id="regSub"></p>
+      <form id="fRegistro">
+        <div id="grpNombreCompleto">
+          <label for="apPaterno">Apellido paterno</label>
+          <input id="apPaterno" type="text" maxlength="40" autocomplete="family-name" autocapitalize="words">
+          <label for="apMaterno">Apellido materno</label>
+          <input id="apMaterno" type="text" maxlength="40" autocapitalize="words">
+          <label for="nombres">Nombre(s)</label>
+          <input id="nombres" type="text" maxlength="60" autocomplete="given-name" autocapitalize="words">
+        </div>
+        <div id="grpAlias" class="oculto">
+          <label for="nombre">Alias (opcional)</label>
+          <input id="nombre" type="text" maxlength="40" autocomplete="off">
+        </div>
+        <div id="grpMatricula">
+          <label for="matricula">Número de control / matrícula</label>
+          <input id="matricula" type="text" maxlength="30" autocomplete="off">
+        </div>
+        <div id="errReg" class="aviso error oculto"></div>
+        <button class="btn bloque" style="margin-top:14px">Entrar</button>
+      </form>
+    </section>
+
+    <!-- 3. Sala de espera -->
+    <section id="vEspera" class="tarjeta centro oculto">
+      <div class="espera-anim"></div>
+      <h2>¡Listo, <span id="espNombre"></span>!</h2>
+      <p class="tenue" id="espTexto">Espera a que tu docente inicie la evaluación.</p>
+      <p><b id="espTitulo"></b></p>
+      <p class="tenue conteo oculto" id="espConteo"></p>
+    </section>
+
+    <!-- 4. Pregunta -->
+    <section id="vPregunta" class="oculto">
+      <div class="tarjeta">
+        <div class="cabecera-preg">
+          <span id="pNum"></span>
+          <span class="chip oculto" id="pGlobal" title="Tiempo para terminar"></span>
+          <span class="reloj" id="pReloj"></span>
+        </div>
+        <div class="temporizador" id="pTemp"><div></div></div>
+        <div class="texto-preg" id="pTexto"></div>
+        <div id="pCuerpo"></div>
+        <button id="btnEnviar" class="btn bloque verde" style="margin-top:18px">Enviar respuesta</button>
+      </div>
+    </section>
+
+    <!-- 5. Retroalimentación inmediata -->
+    <section id="vRetro" class="oculto">
+      <div class="tarjeta">
+        <div id="rCaja" class="retro">
+          <div class="icono" id="rIcono"></div>
+          <h2 id="rTitulo"></h2>
+          <div id="rPuntos"></div>
+        </div>
+        <div class="solucion" id="rSolucion"></div>
+        <p class="tenue" id="rProgreso" style="margin-top:12px"></p>
+        <button id="btnSiguiente" class="btn bloque" style="margin-top:8px">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- 6. Resultado final (solo lo que el docente habilitó) -->
+    <section id="vFinal" class="tarjeta centro oculto">
+      <div id="fBloqueCalif">
+        <p class="tenue" style="margin:0">Tu calificación</p>
+        <div class="calif" id="fCalif"></div>
+        <p class="tenue" id="fEscala" style="margin:4px 0 0"></p>
+      </div>
+      <div id="fBloqueListo" class="oculto">
+        <div class="icono-listo">✔</div>
+        <h2 id="fListoTitulo">¡Terminaste!</h2>
+      </div>
+      <p class="tenue conteo oculto" id="fConteo"></p>
+      <div id="fBloqueRanking" class="oculto" style="text-align:left">
+        <p id="fPos" style="text-align:center"></p>
+        <h3 style="margin-top:18px">Clasificación</h3>
+        <ol class="ranking" id="fRanking"></ol>
+      </div>
+      <div id="fBloqueEncuesta" class="oculto" style="text-align:left;margin-top:12px">
+        <h3>Resultados del grupo</h3>
+        <div id="fEncuesta"></div>
+      </div>
+      <p class="tenue" id="fNota" style="margin-top:14px"></p>
+    </section>
+  </main>
+
+  <div id="conexion" class="conexion oculto">Reconectando con el servidor…</div>
+
+  <script src="/socket.io.min.js"></script>
+  <script src="/alumno.js"></script>
+</body>
+</html>
