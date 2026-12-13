@@ -1,0 +1,61 @@
+﻿SEO-ITSZ · Sistema de Evaluación Offline  (versión 1.2.2)
+==========================================================
+
+CÓMO USARLO
+1. Conecta la laptop al Wi-Fi del router del aula (no necesita internet).
+2. Doble clic en SEO-ITSZ.exe.
+   - Se abre una ventana negra (el servidor) y el panel docente en el navegador.
+   - No cierres la ventana negra mientras se aplica la evaluación.
+3. Usuario: docente    Contraseña: docente123   (cámbiala la primera vez).
+4. Crea una actividad (Examen, Práctica o Encuesta) dentro de una
+   asignatura. En exámenes eliges la escala (sobre 10 o sobre 100) y el
+   valor de las preguntas (equitativo automático o peso personalizado).
+5. Agrega preguntas una por una o pégalas todas con "Importar texto (AIKEN)".
+   Ahí mismo están las instrucciones del formato y un prompt para pedirle
+   las preguntas a una IA (ChatGPT, Gemini, Claude).
+6. Crea una sesión: decide qué ven los alumnos (retroalimentación, su
+   calificación, la de los demás, cuántos se registraron) y si en tu
+   pantalla se muestra el tiempo transcurrido, el restante o nada.
+7. Proyecta el QR. Al iniciar, la pantalla solo muestra el tiempo; los
+   detalles de los alumnos están en "Mostrar panel" (solo para ti).
+8. Los reportes CSV/Excel salen en orden alfabético (apellido paterno,
+   materno, nombre) con la calificación final.
+
+NOVEDADES 1.2.2
+- Dentro de cada asignatura los grupos se ven como carpetas (📁 7C).
+  Al abrir una carpeta ves sus exámenes y encuestas; "▸ Preguntas" las
+  muestra sin salir de la lista.
+- Botón "Mover" (o arrastrar la actividad a una carpeta) para pasar
+  exámenes y encuestas a otro grupo u otra asignatura.
+
+NOVEDADES 1.2.1
+- Grupos por asignatura (5C, 7C...): se crean en "Asignaturas" y cada
+  sesión se aplica a un grupo. En "Sesiones" se filtra por asignatura y grupo.
+- Cada actividad muestra sus sesiones; al salir del monitor regresas a ella.
+
+NOVEDADES 1.2.0
+- Asignaturas, búsqueda por nombre y filtro por tipo de actividad.
+- Importación de preguntas en formato AIKEN (el mismo de Moodle).
+- Encuestas sin calificación, con resultados opcionales para el grupo.
+- Registro con apellido paterno, apellido materno y nombre(s).
+- Cronómetro en pantalla y cierre automático al cumplirse la duración.
+- La base de datos de la versión 1.1 se actualiza sola al abrir el programa.
+
+AVISOS DE WINDOWS LA PRIMERA VEZ
+- "Windows protegió su PC": da clic en "Más información" y luego en
+  "Ejecutar de todas formas". Aparece porque el programa no tiene firma
+  digital comercial; es normal en software escolar.
+- "Firewall de Windows Defender": marca "Redes privadas" y pulsa
+  "Permitir acceso". Sin esto los celulares no pueden conectarse.
+
+CELULARES
+- Deben estar en el mismo Wi-Fi que la laptop.
+- Si el Wi-Fi no tiene internet, apaga los datos móviles o elige
+  "Mantener conexión"; si no, el celular se cambia solo a datos.
+
+DATOS
+Todo se guarda en la carpeta "datos" que se crea junto a SEO-ITSZ.exe.
+Para respaldar, copia esa carpeta con el programa cerrado.
+
+No requiere instalar Node.js ni ningún otro programa.
+Desarrollado por Héctor Ramiro Molina — servicio social, Ingeniería Informática, ITSZ.
