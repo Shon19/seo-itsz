@@ -1,0 +1,31 @@
+{
+  "name": "sistema-evaluacion-offline",
+  "version": "1.2.2",
+  "description": "Sistema de Evaluación con retroalimentación inmediata en el aula (offline, red Wi-Fi local)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/caja-blanca.test.js",
+    "estres": "node test/estres.js",
+    "funcional": "node test/funcional.js",
+    "empaquetar": "node empaquetar/construir.mjs"
+  },
+  "author": "Héctor Ramiro Molina",
+  "license": "MIT",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "pe-library": "^2.0.3",
+    "postject": "^1.0.0-alpha.6",
+    "resedit": "^3.1.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
